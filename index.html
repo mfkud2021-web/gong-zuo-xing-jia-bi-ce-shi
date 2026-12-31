@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>工作性价比测试 · 20题测你的工作值不值</title>
+<meta name="description" content="20道题测出你的工作性价比指数：神仙工位、性价比之王，还是天选牛马？趣味测试，结果可保存海报。" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    color: #22332e;
+    background:
+      radial-gradient(560px 420px at 8% -4%, #c9f2df 0%, rgba(201,242,223,0) 62%),
+      radial-gradient(620px 460px at 96% 6%, #ffe7bd 0%, rgba(255,231,189,0) 60%),
+      radial-gradient(520px 520px at 50% 108%, #d7ecff 0%, rgba(215,236,255,0) 62%),
+      linear-gradient(180deg, #f4fff8 0%, #fffaf0 52%, #f2f8ff 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 22px 18px 40px; position: relative; }
+  .serif { font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; }
+
+  .orb { position: fixed; border-radius: 50%; pointer-events: none; opacity: .55; filter: blur(2px); z-index: 0; }
+  .orb.a { width: 90px; height: 90px; left: -30px; top: 18%; background: radial-gradient(circle at 32% 30%, #fff, #8fe3bd 70%); animation: float 7s ease-in-out infinite; }
+  .orb.b { width: 56px; height: 56px; right: 4%; top: 12%; background: radial-gradient(circle at 32% 30%, #fff, #ffd28a 72%); animation: float 9s ease-in-out infinite reverse; }
+  .orb.c { width: 40px; height: 40px; right: 12%; bottom: 14%; background: radial-gradient(circle at 32% 30%, #fff, #a8cdf5 72%); animation: float 8s ease-in-out infinite 1.2s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } * { transition: none !important; animation-duration: .01s !important; } }
+
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.on { display: block; animation: rise .45s cubic-bezier(.22,.9,.32,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- start ---------- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.82); border: 1px solid #b9e8d2; color: #0b7a5c;
+    font-size: 12.5px; font-weight: 600; letter-spacing: .14em;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: #12b981; display: inline-block; }
+  h1.hero {
+    font-size: clamp(42px, 12vw, 58px); line-height: 1.14; margin: 20px 0 6px; font-weight: 900; letter-spacing: .01em;
+  }
+  h1.hero .grad {
+    background: linear-gradient(92deg, #0b9e74 4%, #35b6c9 52%, #f59e0b 105%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hook { font-size: 16.5px; line-height: 1.75; color: #55706a; margin: 10px 0 0; }
+  .hook b { color: #22332e; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 4px; }
+  .meta span {
+    background: rgba(255,255,255,.85); border: 1px solid #dff0e6; border-radius: 12px;
+    padding: 8px 13px; font-size: 13px; color: #5f7a72; font-weight: 600;
+  }
+  .meta span b { color: #0b7a5c; font-size: 15px; }
+
+  .types-card {
+    margin-top: 22px; background: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.95);
+    border-radius: 26px; padding: 20px 18px 16px;
+    box-shadow: 0 18px 44px rgba(70,150,120,.16);
+    backdrop-filter: blur(6px);
+  }
+  .types-card h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: .06em; }
+  .types-card p { margin: 0 0 14px; font-size: 12.5px; color: #87a298; }
+  .types-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .type-chip { text-align: center; }
+  .type-chip .g {
+    width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 18px;
+    display: grid; place-items: center; font-size: 23px; font-weight: 800; color: #fff;
+    box-shadow: inset 0 -8px 16px rgba(0,0,0,.12), 0 8px 18px rgba(80,150,120,.22);
+  }
+  .type-chip .n { font-size: 12.5px; font-weight: 700; color: #3d554d; line-height: 1.35; }
+  .type-chip .q { font-size: 11px; color: #a4bcb2; margin-top: 1px; }
+
+  .dims-note {
+    margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px;
+  }
+  .dims-note span {
+    font-size: 12px; font-weight: 700; color: #0b7a5c;
+    background: #e8f8f0; border: 1px solid #cdeeda; padding: 5px 11px; border-radius: 999px;
+  }
+
+  .cta {
+    display: block; width: 100%; border: 0; cursor: pointer; margin-top: 24px;
+    padding: 18px; border-radius: 999px; font-size: 18px; font-weight: 800; letter-spacing: .08em; color: #fff;
+    background: linear-gradient(92deg, #0b9e74, #35b6c9 58%, #f59e0b 130%);
+    box-shadow: 0 16px 34px rgba(18,185,129,.34);
+    transition: transform .15s ease, box-shadow .15s ease; min-height: 58px;
+    font-family: inherit;
+  }
+  .cta:active { transform: scale(.975); }
+  .fineprint { text-align: center; font-size: 12px; color: #a4bcb2; line-height: 1.7; margin: 16px 8px 0; }
+
+  /* ---------- quiz ---------- */
+  .quiz-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .back {
+    border: 1px solid #dff0e6; background: rgba(255,255,255,.9); color: #5f7a72;
+    width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; flex: none;
+    display: grid; place-items: center; font-family: inherit;
+  }
+  .back:disabled { opacity: .35; }
+  .progress { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.8); border: 1px solid #e2f2e8; overflow: hidden; }
+  .progress i {
+    display: block; height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #4ade9e, #12b981 45%, #f59e0b);
+    transition: width .45s cubic-bezier(.22,.9,.32,1);
+  }
+  .qcount { font-size: 13px; font-weight: 800; color: #0b7a5c; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+  .qcard {
+    margin-top: 18px; background: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.95);
+    border-radius: 28px; padding: 26px 22px 22px;
+    box-shadow: 0 20px 48px rgba(70,150,120,.17);
+  }
+  .qcard.swap { animation: qin .38s cubic-bezier(.22,.9,.32,1) both; }
+  @keyframes qin { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  .qtag { font-size: 12px; font-weight: 700; letter-spacing: .22em; color: #7fc9ab; }
+  .qtag .dim { color: #e08a00; letter-spacing: .1em; }
+  .qtext { font-size: 22px; line-height: 1.5; font-weight: 800; margin: 10px 0 22px; }
+  .opt {
+    display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; cursor: pointer;
+    background: #fff; border: 1.5px solid #e0f0e6; border-radius: 18px;
+    padding: 15px 16px; margin-bottom: 11px; font-size: 15.5px; line-height: 1.55; color: #36534a;
+    font-family: inherit; min-height: 56px;
+    transition: border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .opt .letter {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: #e8f8f0; color: #0b7a5c; font-size: 13px; font-weight: 800;
+    transition: background .15s ease, color .15s ease;
+  }
+  .opt:hover { border-color: #8fe3bd; }
+  .opt:active { transform: scale(.985); }
+  .opt.picked { border-color: #12b981; background: #effcf4; }
+  .opt.picked .letter { background: linear-gradient(135deg, #12b981, #35b6c9); color: #fff; }
+  .quiz-hint { text-align: center; font-size: 12.5px; color: #a4bcb2; margin-top: 18px; }
+
+  /* ---------- analyzing ---------- */
+  .analyzing { text-align: center; padding: 90px 10px 60px; }
+  .rings { position: relative; width: 150px; height: 150px; margin: 0 auto 30px; }
+  .rings i {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid transparent; border-top-color: #12b981; border-right-color: #f59e0b;
+    animation: spin 1.1s linear infinite;
+  }
+  .rings i:nth-child(2) { inset: 16px; border-top-color: #35b6c9; border-right-color: #12b981; animation-duration: 1.6s; animation-direction: reverse; }
+  .rings i:nth-child(3) { inset: 32px; border-top-color: #8fe3bd; border-right-color: #ffd28a; animation-duration: 2.2s; }
+  .rings .core {
+    position: absolute; inset: 48px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #12b981, #35b6c9); color: #fff; font-size: 24px; font-weight: 900;
+    box-shadow: 0 14px 30px rgba(18,185,129,.4);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .analyzing h2 { font-size: 21px; margin: 0 0 8px; }
+  .analyzing p { color: #87a298; font-size: 14px; margin: 0; min-height: 20px; }
+
+  /* ---------- result / poster ---------- */
+  .poster {
+    border-radius: 30px; padding: 34px 26px 28px; color: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 26px 56px rgba(50,130,110,.35);
+    animation: posterIn .6s cubic-bezier(.2,.9,.3,1.15) both;
+  }
+  @keyframes posterIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+  .poster::before, .poster::after {
+    content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.16); pointer-events: none;
+  }
+  .poster::before { width: 260px; height: 260px; right: -90px; top: -110px; }
+  .poster::after { width: 170px; height: 170px; left: -70px; bottom: -80px; background: rgba(255,255,255,.12); }
+  .poster .p-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .poster .p-brand { font-size: 12px; letter-spacing: .3em; font-weight: 700; opacity: .92; }
+  .poster .p-no { font-size: 12px; font-weight: 700; background: rgba(255,255,255,.22); padding: 4px 11px; border-radius: 999px; }
+  .poster .p-glyph {
+    width: 104px; height: 104px; margin: 28px auto 16px; border-radius: 32px; position: relative; z-index: 1;
+    display: grid; place-items: center; font-size: 54px; font-weight: 900;
+    background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.45);
+    box-shadow: inset 0 2px 14px rgba(255,255,255,.35), 0 16px 34px rgba(0,0,0,.16);
+    backdrop-filter: blur(3px);
+  }
+  .poster .p-label { text-align: center; font-size: 13px; letter-spacing: .34em; opacity: .9; position: relative; z-index: 1; }
+  .poster .p-name { text-align: center; font-size: 44px; font-weight: 900; letter-spacing: .04em; margin: 8px 0 6px; position: relative; z-index: 1; text-shadow: 0 4px 22px rgba(0,0,0,.18); }
+  .poster .p-tag { text-align: center; font-size: 16.5px; font-weight: 700; opacity: .96; position: relative; z-index: 1; }
+  .poster .p-score {
+    display: flex; justify-content: center; align-items: baseline; gap: 10px;
+    margin-top: 20px; position: relative; z-index: 1;
+  }
+  .poster .p-score .num { font-size: 52px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 4px 22px rgba(0,0,0,.18); }
+  .poster .p-score .unit { font-size: 14px; font-weight: 700; opacity: .92; letter-spacing: .12em; }
+  .poster .p-beat { text-align: center; font-size: 13px; opacity: .92; margin-top: 6px; position: relative; z-index: 1; }
+  .poster .p-quote {
+    text-align: center; font-size: 14.5px; line-height: 1.8; opacity: .94;
+    margin: 18px 6px 0; padding-top: 18px; border-top: 1px dashed rgba(255,255,255,.45);
+    position: relative; z-index: 1;
+  }
+  .poster .p-keys { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; position: relative; z-index: 1; }
+  .poster .p-keys span {
+    background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.4);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .poster .p-foot { text-align: center; margin-top: 24px; font-size: 11.5px; letter-spacing: .18em; opacity: .85; position: relative; z-index: 1; }
+
+  .detail {
+    margin-top: 18px; background: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.95);
+    border-radius: 26px; padding: 24px 22px 10px;
+    box-shadow: 0 18px 44px rgba(70,150,120,.15);
+  }
+  .detail h3 { font-size: 15px; margin: 0 0 10px; letter-spacing: .05em; }
+  .detail h3 .dot { color: #12b981; }
+  .detail p { font-size: 15px; line-height: 1.85; color: #46645a; margin: 0 0 20px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .two .box { border-radius: 18px; padding: 15px 15px 6px; }
+  .two .good { background: #e8f8f0; }
+  .two .blind { background: #fff4e0; }
+  .two h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .two .good h4 { color: #0b7a5c; } .two .blind h4 { color: #c47a00; }
+  .two p { font-size: 13.5px; line-height: 1.75; margin-bottom: 10px; }
+  .bars { margin-bottom: 8px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+  .bar-row .bn { width: 62px; font-weight: 700; color: #3d554d; flex: none; }
+  .bar-row .track { flex: 1; height: 9px; border-radius: 999px; background: #e6f2ea; overflow: hidden; }
+  .bar-row .track i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .9s cubic-bezier(.22,.9,.32,1) .25s; }
+  .bar-row .bv { width: 38px; text-align: right; color: #87a298; font-variant-numeric: tabular-nums; flex: none; }
+  .verdict {
+    display: flex; gap: 10px; margin-bottom: 20px;
+  }
+  .verdict .v {
+    flex: 1; border-radius: 16px; padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #46645a;
+    background: #f4faf6; border: 1px dashed #cdeeda;
+  }
+  .verdict .v b { display: block; font-size: 15px; color: #22332e; }
+
+  .actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 20px; }
+  .btn {
+    border: 0; cursor: pointer; padding: 16px 10px; border-radius: 999px;
+    font-size: 16px; font-weight: 800; letter-spacing: .04em; font-family: inherit; min-height: 54px;
+    transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-main { color: #fff; background: linear-gradient(92deg, #0b9e74, #35b6c9); box-shadow: 0 14px 30px rgba(18,185,129,.34); }
+  .btn-ghost { color: #0b7a5c; background: rgba(255,255,255,.92); border: 1.5px solid #cdeeda; }
+  .btn-copy { width: 100%; margin-top: 12px; color: #5f7a72; background: rgba(255,255,255,.8); border: 1.5px dashed #b9e8d2; font-size: 14.5px; padding: 13px; min-height: 48px; }
+  .share-tip { text-align: center; font-size: 13px; color: #87a298; line-height: 1.75; margin: 16px 6px 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transform: translate(-50%, 16px); background: rgba(34,51,46,.92); color: #fff;
+    padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 50;
+    max-width: 88vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+  .confetti i { position: absolute; top: -14px; border-radius: 3px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(108vh) rotate(680deg); } }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 44px; }
+    .qtext { font-size: 24px; }
+  }
+  @media (max-width: 380px) {
+    .two { grid-template-columns: 1fr; }
+    .verdict { flex-direction: column; }
+    .poster .p-name { font-size: 38px; }
+    .type-chip .g { width: 46px; height: 46px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<main class="wrap">
+
+  <!-- 开始 -->
+  <section class="screen on" id="scr-start">
+    <span class="badge"><i></i>趣味职场测试 · 工作性价比</span>
+    <h1 class="hero">你的工作<br /><span class="grad">到底值不值？</span></h1>
+    <p class="hook">钱多事少离家近，你占了几样？<br /><b>20 道题，约 2 分钟</b>，从薪酬、加班、通勤、福利、氛围、成长六个维度，给你的工作算一笔性价比账。</p>
+    <div class="meta">
+      <span><b>20</b> 道题</span>
+      <span><b>8</b> 种打工类型</span>
+      <span>约 <b>2</b> 分钟</span>
+      <span>结果可保存海报</span>
+    </div>
+    <div class="types-card">
+      <h2>8 种结果，你是哪一种？</h2>
+      <p>不用填工资数字，凭真实感受选最接近的一项就行。</p>
+      <div class="types-grid" id="types-grid"></div>
+      <div class="dims-note">
+        <span>薪酬回报</span><span>时间自由</span><span>通勤友好</span>
+        <span>福利保障</span><span>氛围心情</span><span>成长空间</span>
+      </div>
+    </div>
+    <button class="cta" id="btn-start" type="button">开始算账 →</button>
+    <p class="fineprint">娱乐测试，结果仅供参考，不构成职业建议，请勿当作跳槽依据。<br />不收集任何个人信息，不用填工资，答完即出结果。</p>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="scr-quiz">
+    <div class="quiz-top">
+      <button class="back" id="btn-back" type="button" aria-label="上一题">‹</button>
+      <div class="progress"><i id="progress-fill"></i></div>
+      <div class="qcount" id="qcount">1 / 20</div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qtag" id="qtag">QUESTION 01</div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+    <p class="quiz-hint">按你现在这份工作的真实情况选，选完自动进入下一题</p>
+  </section>
+
+  <!-- 分析中 -->
+  <section class="screen" id="scr-loading">
+    <div class="analyzing">
+      <div class="rings"><i></i><i></i><i></i><div class="core">¥</div></div>
+      <h2>正在给你的工作算账…</h2>
+      <p id="loading-text">核对薪酬和加班时长</p>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="scr-result">
+    <div class="poster" id="poster">
+      <div class="p-top"><span class="p-brand">工作性价比测试</span><span class="p-no" id="p-no">NO.1 / 8</span></div>
+      <div class="p-glyph serif" id="p-glyph">仙</div>
+      <div class="p-label">你 的 工 作 类 型 是</div>
+      <div class="p-name" id="p-name">神仙工位</div>
+      <div class="p-tag" id="p-tag"></div>
+      <div class="p-score"><span class="unit">性价比指数</span><span class="num" id="p-index">88</span><span class="unit">/ 100</span></div>
+      <div class="p-beat" id="p-beat"></div>
+      <div class="p-quote serif" id="p-quote"></div>
+      <div class="p-keys" id="p-keys"></div>
+      <div class="p-foot">20 题测你的工作值不值 · 你是哪一种？</div>
+    </div>
+
+    <div class="detail">
+      <h3><span class="dot">◆</span> 算账解读</h3>
+      <p id="d-desc"></p>
+      <div class="verdict">
+        <div class="v">最划算的一项<b id="v-best"></b></div>
+        <div class="v">最拖后腿的一项<b id="v-worst"></b></div>
+      </div>
+      <div class="two">
+        <div class="box good"><h4>✦ 这份工作划算在哪</h4><p id="d-good"></p></div>
+        <div class="box blind"><h4>◎ 你亏在哪</h4><p id="d-blind"></p></div>
+      </div>
+      <h3><span class="dot">◆</span> 适合你的下一步</h3>
+      <p id="d-next"></p>
+      <h3><span class="dot">◆</span> 六维性价比分布</h3>
+      <div class="bars" id="bars"></div>
+      <p style="font-size:12.5px;color:#a4bcb2;margin:4px 0 14px;">性价比指数为六个维度的平均分；分数越高，这一项越划算。</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-main" id="btn-save" type="button">保存结果海报</button>
+      <button class="btn btn-ghost" id="btn-again" type="button">再测一次</button>
+    </div>
+    <button class="btn btn-copy" id="btn-copy" type="button">复制结果文案，发给同事比一比</button>
+    <p class="share-tip">保存海报或截图上面的卡片，<br />发到小红书 / 朋友圈，看看谁才是隐藏的神仙工位。</p>
+    <p class="fineprint">娱乐测试，结果仅供参考，不构成职业建议，请勿当作跳槽依据。</p>
+  </section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* 六个维度：0薪酬回报 1时间自由 2通勤友好 3福利保障 4氛围心情 5成长空间 */
+var DIMS = ["薪酬回报", "时间自由", "通勤友好", "福利保障", "氛围心情", "成长空间"];
+var DIM_COLORS = [
+  ["#0b9e74", "#4ade9e"], ["#35b6c9", "#7dd3e8"], ["#f59e0b", "#fbbf24"],
+  ["#8b7cf6", "#b7a8ff"], ["#f472b6", "#f9a8d4"], ["#4a7dd6", "#93c5fd"]
+];
+
+/* 8 种结果类型：glyph 单字印章 / grad 海报渐变 */
+var TYPES = [
+  { name:"神仙工位", glyph:"仙", tag:"钱多事少离家近，你全占了",
+    grad:["#0b7a5c","#12b981","#f2c14e"],
+    quote:"「这种工作，辞职信写到一半都得撕了。」",
+    keys:["钱多事少","离家近","别轻易辞"],
+    desc:"恭喜，你这份工作放在打工圈里是要被围观的：薪酬对得起付出，时间还能留给生活，通勤和福利也不拖后腿。六个维度没有明显短板，说明你不是靠某一项硬撑，而是整体都划算。这种平衡非常难得，外面看着光鲜的机会，未必有你现在这份省心。",
+    good:"回报和消耗匹配得很好，幸福感不是靠忍出来的；留给生活和自己的时间足够，状态能长期维持。",
+    blind:"最大的风险是「身在福中不知福」，被一时的新鲜感或画饼忽悠走；也别因为太安逸，慢慢放弃成长。",
+    next:"先别急着看外面的机会，把现在这份的成长空间用足：学新技能、攒资源、经营副业。真要跳槽，拿新 offer 和现在逐项比，至少三项明显更好再动。" },
+  { name:"性价比之王", glyph:"王", tag:"这份工作，越算越划算",
+    grad:["#0e7490","#35b6c9","#12b981"],
+    quote:"「不是工资最高，但每一分力气都没白费。」",
+    keys:["越算越值","短板不明显","稳稳幸福"],
+    desc:"你的工作可能不是朋友圈里工资最高的那个，但把加班、通勤、福利、心情全算进去，它相当能打。付出和回报基本对等，偶尔有小槽点，但不伤筋动骨。很多高薪工作其实是拿时间换钱，你这份是把日子也一起过好了。",
+    good:"综合性价比高，抗风险能力强；没有哪一项差到让你天天想辞职，情绪成本低。",
+    blind:"容易被「别人工资更高」刺激到，只看数字不看时薪和生活质量；比较之前先把账算全。",
+    next:"适合稳住主业、把省下的时间和精力投到自己身上：副业、技能、健康。涨薪谈判可以提，但别为了小涨幅换一份全是短板的工作。" },
+  { name:"高薪燃命型", glyph:"燃", tag:"钱给够了，命也快燃没了",
+    grad:["#9a3412","#ea580c","#f59e0b"],
+    quote:"「工资条很好看，就是没时间花。」",
+    keys:["高薪高压","时薪打折","拿时间换钱"],
+    desc:"你的薪酬回报很能打，但时间被严重透支：加班、待命、周末被占，工资除以实际工时，时薪立刻打折。这类工作适合短期冲一笔、攒经验、跳板镀金，最怕的是把燃命当常态，钱攒下了，身体和生活先透支了。",
+    good:"收入和履历含金量高，短期内能快速攒钱、攒经验，在人才市场上也更抢手。",
+    blind:"时薪被工时稀释，健康、陪伴、爱好都在让路；长期高压还容易情绪耗竭，赚的钱最后花在恢复状态上。",
+    next:"给自己设一个期限和目标金额：攒够多少、学到什么就重新评估。同时把休息当任务排进日历，体检别拖。跳槽时优先看时薪和双休，而不是只看月薪数字。" },
+  { name:"用爱发电型", glyph:"爱", tag:"钱不多，但你居然干得挺开心",
+    grad:["#be185d","#f472b6","#fbbf24"],
+    quote:"「工资是情怀价，好在氛围没让你受委屈。」",
+    keys:["氛围拉满","薪酬偏低","情怀续命"],
+    desc:"你的工作薪酬明显偏低，但氛围、时间或喜欢程度把你留住了：同事不糟心、老板不折腾，或者干的正是你喜欢的事。开心是真的，账也是真的——情怀能续命一阵子，但房租和生活成本不会因为你开心就打折。",
+    good:"情绪成本低，每天上班不痛苦；喜欢和氛围这种东西，花钱也买不来，很多人高薪也换不到。",
+    blind:"薪酬长期跟不上，容易越干越被动；等新鲜感和情怀退潮，低薪的问题会一次性找上门。",
+    next:"先确认这份开心能持续多久，再给薪酬设一条底线：比如一年内涨不到某个数，就开始看机会。可以先在内部争取涨薪或转岗，把喜欢和收入往一起靠。" },
+  { name:"跨城远征军", glyph:"远", tag:"工作还行，就是每天在远征",
+    grad:["#3730a3","#6366f1","#35b6c9"],
+    quote:"「工资还没发，先在路上交了半天命。」",
+    keys:["通勤刺客","路上耗命","搬家可解"],
+    desc:"你的工作本身不算差，真正的刺客是通勤：每天在路上耗掉的时间，相当于无偿加班，还自带疲惫和情绪消耗。把通勤时间折算进去，你的实际时薪和幸福感都被拉低了一截。好消息是，这类问题往往不用辞职就能改善。",
+    good:"工作本身有可取之处，不必全盘否定；短板集中在通勤这一项，问题定位很清楚。",
+    blind:"通勤偷走的是睡眠、运动和陪伴时间，长期下来比加班更磨人；下雨堵车时，辞职念头最强烈。",
+    next:"先算三笔账：搬近一点的房租差价、通勤省下的时间值多少钱、有没有远程或错峰的可能。能搬家或调整通勤方式，性价比立刻回血；实在无解，再把「离家近」写进跳槽条件第一条。" },
+  { name:"稳稳打工魂", glyph:"稳", tag:"不惊艳，但对得起这份工资",
+    grad:["#2f6f5e","#3aa17e","#a8c256"],
+    quote:"「没有大惊喜，也没有大委屈，这就很难得了。」",
+    keys:["中规中矩","对得起工资","适合深耕"],
+    desc:"你的工作属于「说不上多好，但也不亏」：薪酬、时间、福利都过得去，没有哪一项好到让你炫耀，也没有哪一项差到让你连夜跑路。这种稳稳的状态其实是大多数人的真实生活，关键看你想要的是安稳，还是想再往上够一够。",
+    good:"整体平衡，情绪消耗可控；适合长期深耕，慢慢把经验和收入一起往上抬。",
+    blind:"容易在舒适区里温水煮青蛙，几年过去工资和技能都没怎么涨；槽点虽小，积累久了也会变成想辞职的理由。",
+    next:"适合主动给自己加变量：争取一个能写进简历的项目、学一项能涨薪的技能，或者谈一次调薪。保持对市场的感知，知道自己现在值多少钱，心里才有底。" },
+  { name:"勉强回本型", glyph:"本", tag:"干了一个月，刚好回本",
+    grad:["#92400e","#d97706","#f2c14e"],
+    quote:"「工资到账那天开心三分钟，然后继续算账。」",
+    keys:["勉强回本","槽点不少","该谈谈了"],
+    desc:"你的工作处在「勉强回本」区间：付出不少，回报刚好够本，槽点还不止一个。可能是钱给得一般、加班不少，或者福利氛围总有几项拖后腿。还没差到必须立刻跑路，但如果一直这样，性价比只会慢慢往下掉。",
+    good:"至少还没到倒贴的程度，说明还有调整空间；问题往往集中在两三项，改掉一项体验就明显变好。",
+    blind:"最怕「再忍忍就好了」一年年拖过去，工资没涨，消耗没少，跳槽的勇气和竞争力一起被磨掉。",
+    next:"先挑最拖后腿的一项动手：谈涨薪、拒无偿加班、换通勤方式，能改一项是一项。同时悄悄更新简历、看看市场价，给自己留个选择权，心态会完全不一样。" },
+  { name:"天选牛马", glyph:"牛", tag:"钱少事多，还要倒贴情绪",
+    grad:["#5b3a29","#8a5a3b","#c98a4b"],
+    quote:"「这不是上班，这是给公司做慈善。」",
+    keys:["钱少事多","倒贴情绪","快跑信号"],
+    desc:"说句实话，你这份工作的账算下来相当亏：薪酬、时间、福利、氛围多项拖后腿，付出的远比拿到的多。每天上班像上坟不是你矫情，是性价比真的太低。先别急着自我怀疑，问题大概率不在你，在这份工作本身。",
+    good:"你已经把忍耐力和抗压能力练出来了，换个正常环境大概率能发挥得更好；认清现状，本身就是转机。",
+    blind:"长期低性价比会消耗健康、自信和对工作的热情；越拖越不敢动，是这类工作最危险的地方。",
+    next:"认真考虑换环境：先悄悄投简历、盘点技能和存款，给自己定一个离开的时间表。如果暂时走不了，至少守住底线——不无偿加班、不自费上班、把下班时间抢回来。娱乐测试不构成职业建议，但你的感受值得被认真对待。" }
+];
+
+/* 20 题：[题干, 维度下标, [[选项, 分数0-3], ...]]，每题分数为 0/1/2/3 的一个排列 */
+var QUESTIONS = [
+  ["你的月薪，在你所在城市算什么水平？", 0, [["中上水平，比大多数同行高",2],["远超同行，说出去有点凡尔赛",3],["中下水平，勉强够花",1],["在温饱线附近反复横跳",0]]],
+  ["涨薪和奖金，你的公司大方吗？", 0, [["原地踏步好几年了",1],["每年稳涨，奖金也可观",3],["偶尔涨一点，全看运气",2],["别说涨薪，不欠薪就谢天谢地",0]]],
+  ["工资到手后，你的钱包状态是？", 0, [["月光，月底靠花呗续命",1],["够花，还能有点小余粮",2],["能存下不少，心里有底",3],["房租通勤吃饭后，倒贴上班",0]]],
+  ["你每天实际工作多久（不算摸鱼）？", 1, [["9–10 小时，经常拖晚",1],["7 小时左右，还能摸摸鱼",3],["8 小时准时下班",2],["11 小时起步，回家只想躺",0]]],
+  ["加班这件事，在你这儿是？", 1, [["基本不加班，下班就走",3],["经常加班，还没有加班费",1],["偶尔加班，有调休或加班费",2],["996 是常态，福报拉满",0]]],
+  ["你的周末，完整吗？", 1, [["单休，周日睡一觉就没了",1],["双休雷打不动",3],["大小周，轮到小周就emo",2],["无休待命，周末也得回消息",0]]],
+  ["下班后，工作消息会追着你吗？", 1, [["偶尔回一下，不算过分",2],["下班即失联，天塌了明天说",3],["随时待命，手机不敢静音",1],["半夜也要爬起来处理",0]]],
+  ["你单程通勤要多久？", 2, [["1 小时左右，路上能睡一觉",1],["15 分钟内，幸福感拉满",3],["30 分钟上下，可以接受",2],["1.5 小时起步，跨城远征",0]]],
+  ["你的通勤体验怎么样？", 2, [["挤地铁换乘，像打仗一样",1],["步行或骑车，顺便锻炼",3],["地铁公交有座，能刷刷手机",2],["堵车+换乘，每天先累一半",0]]],
+  ["五险一金，你的公司交得怎么样？", 3, [["按最低基数交，聊胜于无",1],["足额缴纳，还有补充保险",3],["正常缴纳，不拖不欠",2],["啥都没有，全靠自己",0]]],
+  ["年假和请假，自由吗？", 3, [["有年假，但基本休不完",2],["年假多，还能真正休完",3],["只有法定假期，请假看脸色",1],["请假就扣钱，病了也硬撑",0]]],
+  ["食堂、补贴、节日福利有吗？", 3, [["只有饮水机和空气",1],["食堂+补贴+节日礼，挺齐全",3],["有点小福利，聊胜于无",2],["啥都没有，团建还要自费",0]]],
+  ["你的直属老板，是哪种人？", 4, [["爱画饼，饼比工资大",1],["护短给资源，跟着他能学东西",3],["正常人，不折腾也不帮忙",2],["情绪化甩锅，雷区蹦迪",0]]],
+  ["同事之间的氛围怎么样？", 4, [["各干各的，互不打扰",2],["互帮互助，像战友一样",3],["内卷甩锅，防不胜防",1],["宫斗现场，每天上演连续剧",0]]],
+  ["周日晚上想到明天上班，你的心情是？", 4, [["有点焦虑，开始失眠",1],["平常心，该干嘛干嘛",2],["居然有点期待",3],["每天都想辞职，靠工资续命",0]]],
+  ["这份工作，能让你学到真本事吗？", 5, [["重复劳动，闭眼都能干",1],["学到的东西跳槽都抢着要",3],["有点进步，慢慢在积累",2],["技能退化，越干越废",0]]],
+  ["晋升和涨薪的路径，清楚吗？", 5, [["天花板肉眼可见",1],["路径清晰，努力有回报",3],["有机会，但全看运气和关系",2],["完全没盼头，一眼望到头",0]]],
+  ["这份工作的稳定性怎么样？", 5, [["风声有点紧，心里没底",1],["稳如泰山，干到退休都行",3],["暂时稳，行业有波动",2],["随时可能没，简历常备",0]]],
+  ["你会推荐朋友来你公司吗？", 4, [["劝退，千万别来",1],["可以来，整体还不错",2],["抢着推荐，怕名额没了",3],["快跑！我都想连夜跑路",0]]],
+  ["如果明天不用为钱发愁，你还干这份工作吗？", 4, [["立刻辞职，头也不回",1],["可能会干，但想换个节奏",2],["还会干，我是真喜欢",3],["连夜跑路，一秒都不多待",0]]]
+];
+
+var LETTERS = ["A","B","C","D"];
+var cur = 0, answers = [], busy = false;
+var resultIdx = 0, resultIndex = 0, resultDimPct = [0,0,0,0,0,0];
+var DEMO = /[?&]demo=/.test(location.search);
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["scr-start","scr-quiz","scr-loading","scr-result"].forEach(function(s){
+    $(s).classList.toggle("on", s === id);
+  });
+  window.scrollTo(0, 0);
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* 计分：六维各算百分比，指数=六维平均；特殊模式优先于普通档位 */
+function computeResult(ans){
+  var sum = [0,0,0,0,0,0], max = [0,0,0,0,0,0];
+  QUESTIONS.forEach(function(q, qi){
+    max[q[1]] += 3;
+    sum[q[1]] += q[2][ans[qi]][1];
+  });
+  var pct = sum.map(function(s, i){ return Math.round(s / max[i] * 100); });
+  var index = Math.round(pct.reduce(function(a, b){ return a + b; }, 0) / 6);
+  var idx;
+  if (index >= 82) idx = 0;                                            /* 神仙工位 */
+  else if (pct[0] >= 75 && pct[1] <= 35) idx = 2;                      /* 高薪燃命型 */
+  else if (pct[0] <= 35 && (pct[4] >= 65 || pct[1] >= 70) && index >= 30) idx = 3; /* 用爱发电型 */
+  else if (pct[2] <= 20 && index >= 40) idx = 4;                       /* 跨城远征军 */
+  else if (index >= 65) idx = 1;                                       /* 性价比之王 */
+  else if (index >= 50) idx = 5;                                       /* 稳稳打工魂 */
+  else if (index >= 35) idx = 6;                                       /* 勉强回本型 */
+  else idx = 7;                                                        /* 天选牛马 */
+  return { idx: idx, index: index, dimPct: pct };
+}
+/* 趣味估算：指数映射为「超越打工人」比例 */
+function beatPct(index){
+  return Math.max(3, Math.min(97, Math.round(index * 1.05 - 2)));
+}
+
+/* 首页 8 种类型预览 */
+(function(){
+  var html = "";
+  TYPES.forEach(function(t){
+    html += '<div class="type-chip"><div class="g serif" style="background:linear-gradient(140deg,' +
+      t.grad[0] + "," + t.grad[1] + "," + t.grad[2] + ')">' + t.glyph +
+      '</div><div class="n">' + t.name + '</div><div class="q">? ? ?</div></div>';
+  });
+  $("types-grid").innerHTML = html;
+})();
+
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $("qcount").textContent = (cur + 1) + " / 20";
+  $("progress-fill").style.width = (cur / 20 * 100) + "%";
+  $("qtag").innerHTML = "QUESTION " + (cur + 1 < 10 ? "0" : "") + (cur + 1) +
+    ' · <span class="dim">' + DIMS[q[1]] + "</span>";
+  $("qtext").textContent = q[0];
+  $("btn-back").disabled = cur === 0;
+  var box = $("opts"); box.innerHTML = "";
+  q[2].forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    if (answers[cur] === i) b.classList.add("picked");
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span></span>';
+    b.children[1].textContent = opt[0];
+    b.addEventListener("click", function(){ pick(i, b); });
+    box.appendChild(b);
+  });
+  var card = $("qcard");
+  card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+}
+
+function pick(i, btn){
+  if (busy) return; busy = true;
+  answers[cur] = i;
+  var opts = $("opts").children;
+  for (var k = 0; k < opts.length; k++) opts[k].classList.remove("picked");
+  btn.classList.add("picked");
+  $("progress-fill").style.width = ((cur + 1) / 20 * 100) + "%";
+  setTimeout(function(){
+    busy = false;
+    if (cur < 19) { cur++; renderQ(); }
+    else finish();
+  }, 300);
+}
+
+function finish(){
+  show("scr-loading");
+  var lines = ["核对薪酬和加班时长", "折算通勤和福利", "算出你的性价比指数"];
+  var li = 0;
+  var timer = setInterval(function(){
+    li = Math.min(li + 1, lines.length - 1);
+    $("loading-text").textContent = lines[li];
+  }, 550);
+  var r = computeResult(answers);
+  resultIdx = r.idx; resultIndex = r.index; resultDimPct = r.dimPct;
+  setTimeout(function(){ clearInterval(timer); renderResult(); }, 1700);
+}
+
+function renderResult(){
+  var t = TYPES[resultIdx];
+  var poster = $("poster");
+  poster.style.background = "linear-gradient(155deg," + t.grad[0] + " 0%," + t.grad[1] + " 55%," + t.grad[2] + " 115%)";
+  $("p-no").textContent = "NO." + (resultIdx + 1) + " / 8";
+  $("p-glyph").textContent = t.glyph;
+  $("p-name").textContent = t.name;
+  $("p-tag").textContent = t.tag;
+  $("p-index").textContent = resultIndex;
+  $("p-beat").textContent = "趣味估算：性价比超过约 " + beatPct(resultIndex) + "% 的打工人";
+  $("p-quote").textContent = t.quote;
+  $("p-keys").innerHTML = t.keys.map(function(k){ return "<span>" + k + "</span>"; }).join("");
+  $("d-desc").textContent = t.desc;
+  $("d-good").textContent = t.good;
+  $("d-blind").textContent = t.blind;
+  $("d-next").textContent = t.next;
+  var best = 0, worst = 0;
+  resultDimPct.forEach(function(p, i){
+    if (p > resultDimPct[best]) best = i;
+    if (p < resultDimPct[worst]) worst = i;
+  });
+  $("v-best").textContent = DIMS[best] + " " + resultDimPct[best] + " 分";
+  $("v-worst").textContent = DIMS[worst] + " " + resultDimPct[worst] + " 分";
+  $("bars").innerHTML = DIMS.map(function(name, i){
+    var pct = resultDimPct[i];
+    return '<div class="bar-row"><span class="bn">' + name + '</span>' +
+      '<span class="track"><i data-w="' + Math.max(pct, 4) + '" style="background:linear-gradient(90deg,' +
+      DIM_COLORS[i][0] + "," + DIM_COLORS[i][1] + ')"></i></span>' +
+      '<span class="bv">' + pct + '</span></div>';
+  }).join("");
+  show("scr-result");
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.querySelectorAll("#bars .track i").forEach(function(el){
+        el.style.width = el.getAttribute("data-w") + "%";
+      });
+    }, 60);
+  });
+  if (!DEMO) confetti(t);
+}
+
+function confetti(t){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box = document.createElement("div"); box.className = "confetti";
+  var colors = [t.grad[1], t.grad[2], "#8fe3bd", "#ffd28a", "#a8cdf5"];
+  for (var i = 0; i < 46; i++){
+    var p = document.createElement("i");
+    var size = 6 + Math.random() * 7;
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.width = size + "px"; p.style.height = size * (0.5 + Math.random()) + "px";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+    p.style.animationDelay = (Math.random() * 0.5) + "s";
+    if (Math.random() > 0.5) p.style.borderRadius = "50%";
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){ box.remove(); }, 4200);
+}
+
+/* 保存海报：canvas 绘制 1080×1440 */
+function wrapText(ctx, text, maxWidth){
+  var lines = [], line = "";
+  for (var i = 0; i < text.length; i++){
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = text[i]; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function savePoster(){
+  var t = TYPES[resultIdx];
+  var W = 1080, H = 1440;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W * 0.7, H);
+  g.addColorStop(0, t.grad[0]); g.addColorStop(0.55, t.grad[1]); g.addColorStop(1, t.grad[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,0.14)";
+  ctx.beginPath(); ctx.arc(W - 60, 60, 300, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(30, H - 40, 220, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.10)";
+  ctx.beginPath(); ctx.arc(W * 0.85, H * 0.62, 130, 0, Math.PI * 2); ctx.fill();
+  var FONT = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  var SERIF = '"Songti SC","STSong","SimSun",serif';
+  ctx.fillStyle = "#fff"; ctx.textAlign = "left";
+  ctx.font = "700 34px " + FONT;
+  ctx.fillText("工 作 性 价 比 测 试", 72, 104);
+  ctx.textAlign = "right";
+  ctx.font = "700 32px " + FONT;
+  ctx.fillText("NO." + (resultIdx + 1) + " / 8", W - 72, 104);
+  /* 印章字 */
+  var gx = W / 2 - 110, gy = 170;
+  ctx.fillStyle = "rgba(255,255,255,0.20)";
+  roundRect(ctx, gx, gy, 220, 220, 60); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 3;
+  roundRect(ctx, gx, gy, 220, 220, 60); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+  ctx.font = "900 122px " + SERIF;
+  ctx.fillText(t.glyph, W / 2, gy + 156);
+  ctx.font = "500 34px " + FONT;
+  ctx.fillText("你 的 工 作 类 型 是", W / 2, 482);
+  ctx.font = "900 104px " + FONT;
+  ctx.fillText(t.name, W / 2, 608);
+  ctx.font = "700 42px " + FONT;
+  ctx.fillText(t.tag, W / 2, 680);
+  /* 指数 */
+  ctx.font = "700 34px " + FONT;
+  ctx.fillText("性 价 比 指 数", W / 2, 768);
+  ctx.font = "900 120px " + FONT;
+  var numW = ctx.measureText(String(resultIndex)).width;
+  ctx.font = "700 36px " + FONT;
+  var unitW = ctx.measureText("/ 100").width;
+  var scoreX = (W - numW - 18 - unitW) / 2;
+  ctx.textAlign = "left";
+  ctx.font = "900 120px " + FONT;
+  ctx.fillText(String(resultIndex), scoreX, 892);
+  ctx.font = "700 36px " + FONT;
+  ctx.fillText("/ 100", scoreX + numW + 18, 892);
+  ctx.textAlign = "center";
+  ctx.font = "500 32px " + FONT;
+  ctx.fillStyle = "rgba(255,255,255,0.94)";
+  ctx.fillText("趣味估算：性价比超过约 " + beatPct(resultIndex) + "% 的打工人", W / 2, 952);
+  /* 分隔虚线 */
+  ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 2;
+  ctx.setLineDash([10, 10]);
+  ctx.beginPath(); ctx.moveTo(110, 1006); ctx.lineTo(W - 110, 1006); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#fff";
+  ctx.font = "500 38px " + SERIF;
+  var qlines = wrapText(ctx, t.quote, W - 240);
+  qlines.forEach(function(l, i){ ctx.fillText(l, W / 2, 1078 + i * 58); });
+  /* 关键词胶囊 */
+  ctx.font = "700 34px " + FONT;
+  var widths = t.keys.map(function(k){ return ctx.measureText(k).width + 60; });
+  var total = widths.reduce(function(a, b){ return a + b; }, 0) + 22 * (t.keys.length - 1);
+  var x = (W - total) / 2, y = 1078 + qlines.length * 58 + 28;
+  t.keys.forEach(function(k, i){
+    ctx.fillStyle = "rgba(255,255,255,0.24)";
+    roundRect(ctx, x, y, widths[i], 68, 34); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 2;
+    roundRect(ctx, x, y, widths[i], 68, 34); ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.fillText(k, x + widths[i] / 2, y + 46);
+    x += widths[i] + 22;
+  });
+  ctx.font = "500 32px " + FONT;
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.fillText("20 题测你的工作值不值 · 你是哪一种？", W / 2, H - 92);
+  ctx.font = "400 26px " + FONT;
+  ctx.fillStyle = "rgba(255,255,255,0.75)";
+  ctx.fillText("娱乐测试，结果仅供参考，不构成职业建议", W / 2, H - 48);
+
+  var done = function(url){
+    var a = document.createElement("a");
+    a.href = url; a.download = "工作性价比-" + t.name + "-" + resultIndex + "分.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("海报已生成，去相册/下载里看看");
+  };
+  if (cv.toBlob) {
+    cv.toBlob(function(blob){
+      if (blob) done(URL.createObjectURL(blob));
+      else done(cv.toDataURL("image/png"));
+    }, "image/png");
+  } else done(cv.toDataURL("image/png"));
+}
+
+$("btn-start").addEventListener("click", function(){
+  cur = 0; answers = []; show("scr-quiz"); renderQ();
+});
+$("btn-back").addEventListener("click", function(){
+  if (cur > 0 && !busy) { cur--; renderQ(); }
+});
+$("btn-again").addEventListener("click", function(){
+  cur = 0; answers = []; show("scr-start");
+});
+$("btn-save").addEventListener("click", savePoster);
+$("btn-copy").addEventListener("click", function(){
+  var t = TYPES[resultIdx];
+  var text = "我的工作性价比指数是 " + resultIndex + " 分，测出来是【" + t.name + "】——" + t.tag + "。" +
+    t.quote + " 20题测你的工作值不值，你是哪一种？";
+  function ok(){ toast("文案已复制，去发给同事吧"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); }
+    catch (e) { toast("复制失败，长按海报截图分享也可以"); }
+    ta.remove();
+  }
+});
+
+/* 调试入口：?demo=result 预览结果页 / ?demo=quiz 预览答题页（验收截图用） */
+if (/[?&]demo=result/.test(location.search)) {
+  /* 预设一组「性价比之王」画像：各题选分数 3/2 交替偏高 */
+  answers = QUESTIONS.map(function(q, qi){
+    var want = qi % 3 === 0 ? 3 : 2;
+    for (var i = 0; i < 4; i++) if (q[2][i][1] === want) return i;
+    return 0;
+  });
+  var r = computeResult(answers);
+  resultIdx = r.idx; resultIndex = r.index; resultDimPct = r.dimPct;
+  renderResult();
+} else if (/[?&]demo=quiz/.test(location.search)) {
+  cur = 4; answers = [0, 1, 1, 2]; show("scr-quiz"); renderQ();
+}
+
+/* 供自动化验收读取（无副作用） */
+window.__workValueTest = { QUESTIONS: QUESTIONS, TYPES: TYPES, DIMS: DIMS, computeResult: computeResult };
+</script>
+</body>
+</html>
